@@ -1,0 +1,42 @@
+[
+  {
+    "slot_id": "SLOT-SYN-001",
+    "clinic_name": "Sakura Synthetic Telehealth Clinic (さくらオンライン内科・合成デモ)",
+    "specialty": "internal_medicine",
+    "modality": "telehealth_video",
+    "start_time_jst": "2026-12-17 15:00 JST",
+    "supports_pediatrics": false,
+    "language": "ja",
+    "available": true
+  },
+  {
+    "slot_id": "SLOT-SYN-002",
+    "clinic_name": "Sakura Synthetic Telehealth Clinic (さくらオンライン内科・合成デモ)",
+    "specialty": "internal_medicine",
+    "modality": "telehealth_video",
+    "start_time_jst": "2026-12-17 16:30 JST",
+    "supports_pediatrics": false,
+    "language": "ja",
+    "available": true
+  },
+  {
+    "slot_id": "SLOT-SYN-003",
+    "clinic_name": "Aoba Synthetic Family & Pediatric Telehealth (あおば小児・総合オンライン診療・合成デモ)",
+    "specialty": "pediatrics_and_family",
+    "modality": "telehealth_video",
+    "start_time_jst": "2026-12-17 15:30 JST",
+    "supports_pediatrics": true,
+    "language": "ja",
+    "available": true
+  },
+  {
+    "slot_id": "SLOT-SYN-004",
+    "clinic_name": "Minato Synthetic Evening Clinic (みなと夜間オンライン内科・合成デモ)",
+    "specialty": "internal_medicine",
+    "modality": "telehealth_video",
+    "start_time_jst": "2026-12-17 19:00 JST",
+    "supports_pediatrics": true,
+    "language": "ja",
+    "available": true
+  }
+]

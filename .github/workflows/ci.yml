@@ -1,0 +1,106 @@
+name: Kaze Triage Agent CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-security-and-iac:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install project and dev dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[dev]"
+
+      - name: Lint & format check (Ruff)
+        run: |
+          .venv/bin/ruff check kaze_triage_agent mcp_guideline_server scripts eval tests
+
+      - name: Static type check (Mypy)
+        run: |
+          .venv/bin/mypy kaze_triage_agent mcp_guideline_server
+
+      - name: Build and verify pre-indexed guideline database
+        run: |
+          .venv/bin/python -m mcp_guideline_server.builder --verify
+
+      - name: Run unit, integration, security, and golden evaluation regression tests
+        run: |
+          .venv/bin/pytest tests/ -m "not live_llm"
+          .venv/bin/python eval/run_eval_suite.py
+
+      - name: Repository-wide secret and hygiene scan
+        run: |
+          .venv/bin/python - <<'PY'
+          import re
+          from pathlib import Path
+
+          forbidden_files = [
+              p for p in Path(".").rglob("*")
+              if p.is_file()
+              and ".git" not in p.parts
+              and ".venv" not in p.parts
+              and (
+                  (p.name.startswith(".env") and p.name != ".env.example")
+                  or p.name == "terraform.tfvars"
+                  or "service-account" in p.name.lower()
+                  or p.suffix in {".pem", ".key", ".p12", ".tfstate", ".tfplan"}
+              )
+          ]
+          if forbidden_files:
+              raise SystemExit(f"Forbidden secret/state files found: {forbidden_files}")
+
+          patterns = [
+              ("google_api_key", re.compile(r"AIza[0-9A-Za-z_-]{35}")),
+              ("private_key_block", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")),
+              ("gcp_sa_key_json", re.compile(r'"private_key_id"\s*:\s*"[0-9a-f]{20,}"')),
+              ("github_pat", re.compile(r"gh[pousr]_[A-Za-z0-9_]{36,}")),
+              ("hardcoded_bearer", re.compile(r"Authorization:\s*Bearer\s+[A-Za-z0-9._-]{20,}")),
+              ("hardcoded_db_creds", re.compile(r"(?i)(?:postgresql|postgres|mysql)(?:\+[a-z0-9]+)?://[^:\s/]+:[^@\s/\[]+@")),
+          ]
+          hits = []
+          for path in Path(".").rglob("*"):
+              if not path.is_file() or any(
+                  d in path.parts for d in (".git", ".venv", "__pycache__", ".mypy_cache", ".pytest_cache", ".ruff_cache")
+              ):
+                  continue
+              if path.suffix in {".db", ".pyc", ".png", ".jpg"}:
+                  continue
+              text = path.read_text(encoding="utf-8", errors="ignore")
+              for name, rx in patterns:
+                  if rx.search(text):
+                      hits.append((str(path), name))
+          if hits:
+              raise SystemExit(f"Potential secret leaks detected: {hits}")
+          print("Secret & hygiene scan passed with 0 findings.")
+          PY
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform format and syntax validation
+        working-directory: infra/terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate

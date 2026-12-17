@@ -1,0 +1,16 @@
+# Example Terraform variables for synthetic sandbox deployment.
+# Copy to `terraform.tfvars` (gitignored) and pin immutable @sha256 image digests.
+
+project_id            = "your-gcp-sandbox-project-id"
+region                = "us-central1"
+environment           = "dev"
+agent_container_image = "us-central1-docker.pkg.dev/your-gcp-sandbox-project-id/kaze-triage-agent/agent@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+mcp_container_image   = "us-central1-docker.pkg.dev/your-gcp-sandbox-project-id/kaze-triage-agent/mcp@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+agent_ingress         = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
+max_instances         = 5
+vpc_network           = "default"
+vpc_subnetwork        = "default"
+use_vertex_ai         = true
+flash_model           = "gemini-3.5-flash-lite"
+pro_model             = "gemini-3.8-flash"
+guideline_backend     = "sqlite"

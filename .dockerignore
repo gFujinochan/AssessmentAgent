@@ -1,0 +1,42 @@
+# Exclude git metadata, virtual environments, secrets, and runtime databases from Docker builds
+.git/
+.gitignore
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & environment files (NEVER copy into container layers)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*credentials*.json
+*service-account*.json
+
+# Local runtime state & databases (may contain synthetic/local PII/PHI)
+data/runtime/
+data/guidelines.db
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+.adk/
+
+# Infrastructure, tests, docs, and IDE artifacts
+infra/
+tests/
+eval/
+docs/
+.github/
+.vscode/
+.idea/
+.DS_Store

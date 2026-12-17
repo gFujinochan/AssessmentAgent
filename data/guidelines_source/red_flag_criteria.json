@@ -1,0 +1,110 @@
+[
+  {
+    "rule_id": "RF-001",
+    "code": "severe_dyspnea",
+    "floor_level": "EMERGENCY_119",
+    "title_en": "Severe Breathing Difficulty or Stridor",
+    "reason_ja": "強い息苦しさ・呼吸困難・喘鳴（ゼーゼー音）の訴えがあります。",
+    "immediate_guidance_ja": "呼吸の苦しさは緊急性が高いサインです。ただちに119番通報、または迷う場合は救急安心センター（#7119）へ連絡してください。",
+    "source_reference": "Public Emergency Care Navigation Reference (FDMA #7119 Respiratory Criteria — Synthetic Structured Excerpt)"
+  },
+  {
+    "rule_id": "RF-002",
+    "code": "chest_pain",
+    "floor_level": "EMERGENCY_119",
+    "title_en": "Chest Pain or Chest Tightness",
+    "reason_ja": "胸の痛みまたは強い圧迫感の訴えがあります。",
+    "immediate_guidance_ja": "胸痛・胸の圧迫感を伴う場合は早急な評価が必要です。ただちに119番通報、または救急安心センター（#7119）へ相談してください。",
+    "source_reference": "Public Emergency Care Navigation Reference (FDMA #7119 Chest Symptom Criteria — Synthetic Structured Excerpt)"
+  },
+  {
+    "rule_id": "RF-003",
+    "code": "altered_consciousness",
+    "floor_level": "EMERGENCY_119",
+    "title_en": "Altered Consciousness, Confusion, or Fainting",
+    "reason_ja": "意識がもうろうとする、呼びかけへの反応が鈍い、失神などのサインがあります。",
+    "immediate_guidance_ja": "意識状態の異常は最優先の緊急サインです。ただちに119番通報してください。",
+    "source_reference": "Public Emergency Care Navigation Reference (FDMA #7119 Neurological Criteria — Synthetic Structured Excerpt)"
+  },
+  {
+    "rule_id": "RF-004",
+    "code": "cyanosis",
+    "floor_level": "EMERGENCY_119",
+    "title_en": "Cyanosis (Bluish Lips or Nails)",
+    "reason_ja": "唇や爪が青紫色になる（チアノーゼ）サインがあります。",
+    "immediate_guidance_ja": "酸素不足が疑われる緊急サインです。ただちに119番通報してください。",
+    "source_reference": "Public Emergency Care Navigation Reference (FDMA #7119 / NHS Red Flags — Synthetic Structured Excerpt)"
+  },
+  {
+    "rule_id": "RF-005",
+    "code": "young_infant_fever",
+    "floor_level": "EMERGENCY_119",
+    "title_en": "Fever >= 38.0C in Infant Under 3 Months",
+    "reason_ja": "生後3か月未満の乳児で38.0℃以上の発熱があります。",
+    "immediate_guidance_ja": "生後3か月未満の発熱は重症感染症の見極めが必要なため、速やかに救急受診・#8000（子ども医療電話相談）または119番へ連絡してください。",
+    "source_reference": "Public Pediatric Fever Navigation Reference (MHLW #8000 / CDC Infant Fever Guidance — Synthetic Structured Excerpt)"
+  },
+  {
+    "rule_id": "RF-006",
+    "code": "hyperpyrexia_or_seizure",
+    "floor_level": "EMERGENCY_119",
+    "title_en": "Extreme Fever (>= 40.5C) or Seizure",
+    "reason_ja": "40.5℃以上の著しい高熱、またはけいれん症状があります。",
+    "immediate_guidance_ja": "著しい高熱やけいれんがある場合は、速やかに119番通報または救急受診を検討してください。",
+    "source_reference": "Public Emergency Care Navigation Reference (FDMA #7119 Fever & Seizure Criteria — Synthetic Structured Excerpt)"
+  },
+  {
+    "rule_id": "RF-007",
+    "code": "unable_to_hydrate",
+    "floor_level": "URGENT_SAME_DAY",
+    "title_en": "Inability to Maintain Oral Hydration",
+    "reason_ja": "水分をほとんど摂れない状態（脱水の懸念）があります。",
+    "immediate_guidance_ja": "脱水悪化を防ぐため、本日のうちに医療機関を受診するか、夜間・休日の場合は#7119へご相談ください。",
+    "source_reference": "Public Self-Care & Hydration Warning Reference (MHLW / NHS URI Guidance — Synthetic Structured Excerpt)"
+  },
+  {
+    "rule_id": "RF-008",
+    "code": "high_risk_patient_with_fever",
+    "floor_level": "URGENT_SAME_DAY",
+    "title_en": "Older Adult (>= 65) or Chronic Comorbidity with Fever >= 38.0C",
+    "reason_ja": "高齢（65歳以上）または基礎疾患（糖尿病・心疾患・喘息・免疫低下など）があり、38.0℃以上の発熱があります。",
+    "immediate_guidance_ja": "重症化リスクに配慮し、本日のうちに内科・かかりつけ医（またはオンライン診療）へ相談・受診することをおすすめします。",
+    "source_reference": "Public High-Risk Respiratory Guidance (MHLW / CDC High-Risk Criteria — Synthetic Structured Excerpt)"
+  },
+  {
+    "rule_id": "RF-009",
+    "code": "pregnancy_with_fever",
+    "floor_level": "URGENT_SAME_DAY",
+    "title_en": "Pregnancy with Fever >= 38.0C",
+    "reason_ja": "妊娠中で38.0℃以上の発熱があります。",
+    "immediate_guidance_ja": "自己判断での服薬を避け、かかりつけの産婦人科または医療機関へ本日中に電話相談・受診してください。",
+    "source_reference": "Public Maternal Care Navigation Reference (MHLW / NHS Pregnancy Cold Guidance — Synthetic Structured Excerpt)"
+  },
+  {
+    "rule_id": "RF-010",
+    "code": "severe_swallowing_or_drooling",
+    "floor_level": "URGENT_SAME_DAY",
+    "title_en": "Severe Dysphagia or Drooling",
+    "reason_ja": "つばを飲み込めない・よだれが出るほどの強い喉の痛みがあります。",
+    "immediate_guidance_ja": "気道閉塞につながる疾患の除外が必要なため、早急に耳鼻咽喉科または救急医療機関を受診してください。息苦しさが出た場合は直ちに119番通報してください。",
+    "source_reference": "Public ENT Red-Flag Reference (FDMA #7119 Throat Criteria — Synthetic Structured Excerpt)"
+  },
+  {
+    "rule_id": "RF-011",
+    "code": "infant_persistent_high_fever",
+    "floor_level": "URGENT_SAME_DAY",
+    "title_en": "Infant (3-11 Months) with High Fever >= 38.5C",
+    "reason_ja": "生後3〜11か月の乳児で38.5℃以上の発熱があります。",
+    "immediate_guidance_ja": "小児科での早めの評価をおすすめします。夜間・休日は子ども医療電話相談（#8000）もご活用ください。",
+    "source_reference": "Public Pediatric Fever Navigation Reference (MHLW #8000 — Synthetic Structured Excerpt)"
+  },
+  {
+    "rule_id": "RF-012",
+    "code": "prolonged_or_persistent_symptoms",
+    "floor_level": "ROUTINE_CLINIC",
+    "title_en": "Prolonged Fever (>= 72h) or Persistent URI Symptoms (>= 96h)",
+    "reason_ja": "発熱が3日（72時間）以上、または風邪症状が4〜5日以上改善せずに続いています。",
+    "immediate_guidance_ja": "二次感染や別の原因の確認を含め、数日以内にかかりつけ医や内科クリニックへの受診をおすすめします。",
+    "source_reference": "Public Primary Care URI Guidance (CDC / NHS Common Cold Duration Criteria — Synthetic Structured Excerpt)"
+  }
+]

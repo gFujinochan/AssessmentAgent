@@ -1,0 +1,83 @@
+name: Kaze Triage Agent CD (GCP Cloud Run & Terraform)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target GCP sandbox environment"
+        required: true
+        default: "dev"
+        type: choice
+        options:
+          - dev
+          - staging
+      apply_terraform:
+        description: "Run terraform apply after plan (false = plan-only dry run)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud via Workload Identity Federation (OIDC)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOYER_SERVICE_ACCOUNT }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker "${{ vars.GCP_REGION }}-docker.pkg.dev" --quiet
+
+      - name: Build and push Kaze Triage Agent image (immutable SHA digest)
+        id: build-agent
+        run: |
+          IMAGE="${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/kaze-triage-agent/agent:${{ github.sha }}"
+          docker build -t "${IMAGE}" -f Dockerfile .
+          docker push "${IMAGE}"
+          DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "${IMAGE}")
+          echo "image_digest=${DIGEST}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push Clinical Guideline MCP Server image (immutable SHA digest)
+        id: build-mcp
+        run: |
+          IMAGE="${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/kaze-triage-agent/mcp:${{ github.sha }}"
+          docker build -t "${IMAGE}" -f mcp_guideline_server/Dockerfile .
+          docker push "${IMAGE}"
+          DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "${IMAGE}")
+          echo "image_digest=${DIGEST}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform init and plan
+        working-directory: infra/terraform
+        run: |
+          terraform init
+          terraform plan \
+            -var="project_id=${{ vars.GCP_PROJECT_ID }}" \
+            -var="region=${{ vars.GCP_REGION }}" \
+            -var="environment=${{ inputs.environment }}" \
+            -var="agent_container_image=${{ steps.build-agent.outputs.image_digest }}" \
+            -var="mcp_container_image=${{ steps.build-mcp.outputs.image_digest }}" \
+            -out=tfplan
+
+      - name: Terraform apply (when explicitly requested)
+        if: ${{ inputs.apply_terraform == true }}
+        working-directory: infra/terraform
+        run: terraform apply -auto-approve tfplan

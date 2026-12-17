@@ -1,0 +1,51 @@
+[
+  {
+    "caution_id": "OTC-001",
+    "risk_factors": ["infant", "child", "pediatric"],
+    "title_en": "Pediatric Aspirin / Salicylate Precaution",
+    "caution_ja": "15歳未満の小児では、アスピリン等のサリチル酸系成分を含む解熱鎮痛薬は原則避けるべきとされています（ライ症候群等の懸念）。乳幼児・小児への市販薬使用は必ず医師・薬剤師に確認してください。",
+    "source_reference": "Public OTC Safety Reference (PMDA / MHLW Pediatric OTC Precaution — Synthetic Structured Excerpt)"
+  },
+  {
+    "caution_id": "OTC-002",
+    "risk_factors": ["pregnant", "pregnancy"],
+    "title_en": "Pregnancy OTC Ingredient Precaution",
+    "caution_ja": "妊娠中（特に妊娠後期）は、イブプロフェン・ロキソプロフェン等のNSAIDs（非ステロイド性抗炎症薬）をはじめ避けるべき市販薬成分があります。自己判断での服用は控え、かかりつけ産婦人科医または薬剤師へ必ず確認してください。",
+    "source_reference": "Public OTC Safety Reference (PMDA / NHS Pregnancy Medication Precaution — Synthetic Structured Excerpt)"
+  },
+  {
+    "caution_id": "OTC-003",
+    "risk_factors": ["breastfeeding"],
+    "title_en": "Breastfeeding OTC Precaution",
+    "caution_ja": "授乳中は、コデイン類（リン酸コデイン等）を含む鎮咳成分など注意が必要な成分があります。市販薬購入時は必ず授乳中であることを薬剤師へ伝えてください。",
+    "source_reference": "Public OTC Safety Reference (PMDA / MHLW Lactation Precaution — Synthetic Structured Excerpt)"
+  },
+  {
+    "caution_id": "OTC-004",
+    "risk_factors": ["nsaid", "aspirin", "asthma", "ibuprofen", "loxoprofen"],
+    "title_en": "NSAID Allergy and Aspirin-Induced Asthma Precaution",
+    "caution_ja": "NSAIDs・アスピリンに対するアレルギー歴や気管支喘息の既往がある場合、解熱鎮痛成分を含む総合感冒薬で症状が誘発されるおそれがあります。成分表示を確認し、必ず医師・薬剤師に相談してください。",
+    "source_reference": "Public OTC Safety Reference (PMDA / MHLW NSAID & Asthma Precaution — Synthetic Structured Excerpt)"
+  },
+  {
+    "caution_id": "OTC-005",
+    "risk_factors": ["general", "acetaminophen", "duplicate_ingredients"],
+    "title_en": "Duplicate Active Ingredient Precaution",
+    "caution_ja": "総合感冒薬（風邪薬）と単体の解熱鎮痛薬・鼻炎薬を併用すると、アセトアミノフェンや抗ヒスタミン成分が重複し過量服用となる危険があります。併用は避け、薬剤師へお薬手帳を提示してください。",
+    "source_reference": "Public OTC Safety Reference (MHLW / FDA Duplicate Ingredient Warning — Synthetic Structured Excerpt)"
+  },
+  {
+    "caution_id": "OTC-006",
+    "risk_factors": ["hypertension", "heart_disease", "glaucoma", "elderly"],
+    "title_en": "Decongestant & Antihistamine Precaution for Cardiovascular/Elderly Risks",
+    "caution_ja": "高血圧・心疾患・緑内障・前立腺肥大の既往がある方や高齢の方では、鼻づまり改善成分（プソイドエフェドリン・dl-メチルエフェドリン等）や第一世代抗ヒスタミン成分に注意が必要です。",
+    "source_reference": "Public OTC Safety Reference (PMDA Cardiovascular & Elderly OTC Precaution — Synthetic Structured Excerpt)"
+  },
+  {
+    "caution_id": "OTC-007",
+    "risk_factors": ["diabetes", "liver_disease", "kidney_disease", "anticoagulants", "immunocompromised"],
+    "title_en": "Chronic Disease & Medication Interaction Precaution",
+    "caution_ja": "糖尿病・肝疾患・腎疾患・抗凝固薬内服中などの場合、市販薬の代謝や併用相互作用に配慮が必要です。市販薬を選ぶ前にかかりつけ医または薬剤師へ現在のお薬を共有してください。",
+    "source_reference": "Public OTC Safety Reference (PMDA Drug Interaction Precaution — Synthetic Structured Excerpt)"
+  }
+]
